@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ЗОЖ школьников Забайкальского края — Проект Полухина Андрея</title>
+<style>
+:root { --bg: #f6f8f7; --surface: #ffffff; --text: #111827; --text-muted: #6b7280; --accent: #059669; --accent-light: #ecfdf5; --blue: #0284c7; --amber: #d97706; --red: #dc2626; --border: #e5e7eb; --radius: 16px; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+nav { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.95); border-bottom: 1px solid var(--border); padding: 14px 20px; }
+.nav-inner { max-width: 1000px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+.nav-logo { font-weight: 700; color: var(--accent); }
+.nav-links { display: flex; gap: 20px; flex-wrap: wrap; }
+.nav-links a { text-decoration: none; color: var(--text-muted); font-size: 0.9rem; font-weight: 500; }
+.nav-links a:hover { color: var(--accent); }
+.container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+header { padding: 48px 0 40px; }
+.meta-pill { display: inline-block; background: var(--accent-light); color: var(--accent); font-size: 0.85rem; font-weight: 600; padding: 6px 14px; border-radius: 999px; margin-bottom: 16px; }
+header h1 { font-size: clamp(1.7rem, 4vw, 2.5rem); font-weight: 800; line-height: 1.15; margin-bottom: 14px; }
+header p.lead { font-size: 1.05rem; color: var(--text-muted); max-width: 680px; margin-bottom: 24px; }
+.passport-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+.passport-item span { display: block; font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px; }
+section { padding: 44px 0; border-top: 1px solid var(--border); scroll-margin-top: 64px; }
+.section-header { margin-bottom: 24px; }
+.section-header h2 { font-size: 1.55rem; font-weight: 700; margin-bottom: 6px; }
+.section-header p { color: var(--text-muted); font-size: 0.96rem; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+.card, .stats-box, .quiz-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+.card-num { display: inline-block; font-size: 0.78rem; font-weight: 700; color: var(--accent); background: var(--accent-light); padding: 2px 10px; border-radius: 6px; margin-bottom: 10px; }
+.card h3 { font-size: 1.1rem; margin-bottom: 8px; }
+.card p { color: var(--text-muted); font-size: 0.93rem; }
+.stat-row { margin-bottom: 18px; }
+.stat-top { display: flex; justify-content: space-between; margin-bottom: 6px; font-weight: 600; font-size: 0.94rem; }
+.track { height: 10px; background: #f1f5f9; border-radius: 999px; overflow: hidden; }
+.fill { height: 100%; background: var(--accent); }
+.fill.blue { background: var(--blue); }
+.fill.amber { background: var(--amber); }
+.fill.red { background: var(--red); }
+.stat-note { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 0.9rem; color: var(--text-muted); }
+.q-block { margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+.q-title { font-weight: 600; margin-bottom: 8px; }
+.q-options label { display: flex; align-items: center; gap: 10px; font-size: 0.93rem; color: var(--text-muted); cursor: pointer; padding: 6px 10px; border-radius: 8px; }
+.q-options label:hover { background: var(--bg); color: var(--text); }
+summary.btn { display: inline-block; background: var(--text); color: #fff; pad
+
+
+ding: 12px 24px; border-radius: 10px; font-size: 0.95rem; font-weight: 600; cursor: pointer; list-style: none; }
+summary.btn:hover { background: var(--accent); }
+.result-panel { margin-top: 16px; padding: 18px; border-radius: 12px; background: var(--accent-light); border: 1px solid #a7f3d0; display: grid; gap: 10px; font-size: 0.94rem; }
+footer { border-top: 1px solid var(--border); padding: 32px 20px; text-align: center; color: var(--text-muted); font-size: 0.86rem; }
+</style>
+</head>
+<body>
+<nav><div class="nav-inner"><div class="nav-logo">ЗОЖ • Забайкальский край</div><div class="nav-links"><a href="#about">О проекте</a><a href="#stats">Результаты опроса</a><a href="#guide">Памятка</a><a href="#quiz">Мини-тест</a></div></div></nav>
+<div class="container">
+<header>
+<div class="meta-pill">Индивидуальный итоговый проект • 2026</div>
+<h1>Отношение школьников Забайкальского края к здоровому образу жизни</h1>
+<p class="lead">Исследование расхождения между словами подростков о пользе здоровья и их реальными повседневными привычками, а также практическая памятка для старшеклассников.</p>
+<div class="passport-grid">
+<div class="passport-item"><span>Автор работы</span><strong>Полухин Андрей Юрьевич, 10 «Б»</strong></div>
+<div class="passport-item"><span>Учебное заведение</span><strong>МБОУ «СОШ №11», г. Чита</strong></div>
+<div class="passport-item"><span>Выборка опроса</span><strong>45 учеников 9–10 классов</strong></div>
+<div class="passport-item"><span>Продукт проекта</span><strong>Веб-памятка и экспресс-тест</strong></div>
+</div>
+</header>
+<section id="about">
+<div class="section-header"><h2>Суть исследования</h2><p>Проверка гипотезы о разрыве между знаниями о здоровье и реальным режимом дня старшеклассников</p></div>
+<div class="grid-3">
+<div class="card"><div class="card-num">Проблема</div><h3>Слова против дела</h3><p>Подростки признают ценность здоровья на словах, но на практике регулярно недосыпают, пропускают завтрак и проводят вечера в гаджетах.</p></div>
+<div class="card"><div class="card-num">Источники</div><h3>Интернет вместо школы</h3><p>По закону школа обязана обучать ЗОЖ, но на практике 47% опрошенных берут информацию о здоровье из соцсетей, и лишь 20% — в школе.</p></div>
+<div class="card"><div class="card-num">Решение</div><h3>Навык самоуправления</h3><p>Одних знаний недостаточно — школьнику нужны простые инструменты планирования сна, питания и нагрузок в условиях климата Забайкалья.</p></div>
+</div>
+</section>
+<section id="stats">
+<div class="section-header"><h2>Результаты анкетирования (n = 45)</h2><p>Данные анонимного опроса учащихся 9–10 классов МБОУ «СОШ №11» г. Читы</p></div>
+<div class="stats-box">
+<div class="stat-row"><div class="stat-top"><span>Считают ЗОЖ важным лично для себя</span><span>71% (32 чел.)</span></div><div class="track"><div class="fill" style="width:71%"></div></div></div>
+<div class="stat-row"><div class="stat-top"><span>Регулярно занимаются спортом (от 3 раз в неделю)</span><span>44% (20 чел.)</span></div><div class="track"><div class="fill blue" style="width:44%"></div></div></div>
+<div class="stat-row"><div class="stat-top"><span>Соблюдают режим питания и завтракают</span><span>40% (18 чел.)</span></div><div class="track"><div class="fill amber" style="width:40%"></div></div></div>
+<div class="stat-row"><div class="stat-top"><span>Спят менее 6 часов в будни (недосып)</span><span>31% (14 чел.)</span></div><div class="track"><div class="fill red" style="width:31%"></div></div></div>
+<div class="stat-note"><strong>Вывод:</strong> разрыв между словами и реальными поступками составляет 27–31%. Главные источники знаний о ЗОЖ: интернет и соцсети — 47% (21 чел.), семья — 24% (11 чел.), школа — 20% (9 чел.), другое — 9% (4 чел.).</div>
+</div>
+</section>
+<section id="guide">
+<div class="section-header"><h2>Памятка для старшеклассников Забайкалья</h2><p>Практические правила с учетом высокой учебной нагрузки и резко континентального климата</p></div>
+<div class="grid-2">
+<div class="card"><div class
+
+
+="card-num">1. Режим сна</div><h3>Сон 7,5–8 часов и отбой до 23:00</h3><p>Убирайте смартфон за 40–60 минут до сна. Это снижает нагрузку на нервную систему и помогает мозгу лучше усваивать материал к ОГЭ и ЕГЭ.</p></div>
+<div class="card"><div class="card-num">2. Питание</div><h3>Завтрак и витамины в холодный сезон</h3><p>Не пропускайте завтрак. В условиях забайкальской зимы и нехватки солнца включайте в рацион овощи, фрукты, орехи и продукты с витаминами D и C.</p></div>
+<div class="card"><div class="card-num">3. Движение</div><h3>Разминка каждые 45 минут учебы</h3><p>Делайте короткие перерывы для глаз и спины каждые 45–60 минут занятий и уделяйте минимум 30–40 минут в день прогулкам на свежем воздухе.</p></div>
+<div class="card"><div class="card-num">4. Антистресс</div><h3>Отказ от энергетиков и стимуляторов</h3><p>Снимайте напряжение перед экзаменами через планирование дня, дыхательные упражнения и смену деятельности, а не за счет энергетических напитков.</p></div>
+</div>
+</section>
+<section id="quiz">
+<div class="section-header"><h2>Экспресс-тест: проверь свой режим дня</h2><p>Отметьте свои варианты, сложите баллы и нажмите кнопку ниже</p></div>
+<div class="quiz-card">
+<div class="q-block"><div class="q-title">1. Сколько часов вы обычно спите в будний день?</div><div class="q-options"><label><input type="radio" name="q1"> Более 7–8 часов (2 балла)</label><label><input type="radio" name="q1"> 6–7 часов (1 балл)</label><label><input type="radio" name="q1"> Менее 6 часов (0 баллов)</label></div></div>
+<div class="q-block"><div class="q-title">2. Занимаетесь ли вы спортом не реже 3 раз в неделю?</div><div class="q-options"><label><input type="radio" name="q2"> Да, регулярно (2 балла)</label><label><input type="radio" name="q2"> Иногда: 1–2 раза в неделю или прогулки (1 балл)</label><label><input type="radio" name="q2"> Нет, почти не двигаюсь (0 баллов)</label></div></div>
+<div class="q-block"><div class="q-title">3. Соблюдаете ли вы режим питания и завтракаете перед школой?</div><div class="q-options"><label><input type="radio" name="q3"> Да, почти всегда (2 балла)</label><label><input type="radio" name="q3"> Через раз, иногда пропускаю завтрак (1 балл)</label><label><input type="radio" name="q3"> Нет, питаюсь нерегулярно (0 баллов)</label></div></div>
+<div class="q-block"><div class="q-title">4. Убираете ли вы телефон за 40 минут до сна?</div><div class="q-options"><label><input type="radio" name="q4"> Да, отдыхаю без экрана (2 балла)</label><label><input type="radio" name="q4"> Стараюсь, но не всегда получается (1 балл)</label><label><input type="radio" name="q4"> Нет, засыпаю с телефоном в руках (0 баллов)</label></div></div>
+<details>
+<summary class="btn">Показать расшифровку результатов</summary>
+<div class="result-panel">
+<div><strong>7–8 баллов — Отличный уровень:</strong> ваши слова не расходятся с делом, вы грамотно планируете день и бережете здоровье.</div>
+<div><strong>4–6 баллов — Средний уровень:</strong> как и у большинства старшеклассников из нашего опроса, учебная нагрузка и гаджеты сбивают режим. Попробуйте наладить сон и завтраки.</div>
+<div><strong>0–3 балла — Зона риска:</strong> хронический недосып и отсутствие режима быстро истощают организм. Начните с 30 минут прогулки и отказа от телефона за 40 минут до сна.</div>
+</div>
+</details>
+</div>
+</section>
+</div>
+<footer>Индивидуальный проект • <strong>Полухин Андрей Юрьевич, 10 «Б» класс</strong> • МБОУ «СОШ №11», г. Чита, 2026</footer>
+</body>
+</html>
+
+
+
+
+
